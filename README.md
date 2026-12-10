@@ -23,13 +23,3 @@ Replace the placeholder name, bio, skills, projects, education and links with yo
 ## Deploy
 
 Push to GitHub and import the repo on Vercel, or run `npm run build`.
-
-## Live GitHub projects
-
-The site reads your public repos from GitHub (`lib/github.ts`) and refreshes them about once an hour.
-
-- Your six curated projects live in `lib/portfolio.ts`. Set `repo` to a project's exact GitHub repo name to link it automatically.
-- Every other public repo (forks and archived repos excluded) appears under "Live from GitHub".
-- Hide a repo by adding its name to `hideRepos` in `lib/portfolio.ts`.
-- Optional but recommended: add a `GITHUB_TOKEN` environment variable on Vercel (Settings -> Environment Variables).
-  A token with no scopes is enough for public repos, and it avoids GitHub's 60-requests-per-hour limit on shared build servers.

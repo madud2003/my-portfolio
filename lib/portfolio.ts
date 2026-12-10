@@ -2,8 +2,6 @@
 
 export type Project = {
   id: string
-  /** Exact GitHub repo name. If empty, a repo whose name matches the project id is linked automatically. */
-  repo?: string
   category: string
   filter: string
   title: string
@@ -29,10 +27,6 @@ export const portfolio = {
   phone: '+91-7892398102',
   // Profile links shown in the contact section (empty = hidden).
   github: 'https://github.com/madud2003',
-  // Repos are fetched live from this GitHub account.
-  githubUser: 'madud2003',
-  // Repo names to leave out of the live list (case-insensitive), e.g. this portfolio itself.
-  hideRepos: ['md-portfolio', 'portfolio'],
   linkedin: 'https://www.linkedin.com/in/madivalesh',
   // Put a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf'.
   resumeUrl: '',
@@ -95,7 +89,6 @@ export const portfolio = {
   projects: [
     {
       id: 'json-extraction',
-      repo: 'Dynamic-Structured-JSON-Extraction',
       category: 'LLM FINE-TUNING',
       filter: 'AI / ML',
       title: 'Dynamic Structured JSON Extraction',
@@ -111,12 +104,11 @@ export const portfolio = {
         'Exact Match improved from 61.2% to 70.4% on seen schemas and from 57.2% to 63.9% on unseen domains.',
         'GGUF Q4_K_M quantization cut model size from 3,087 MB to 940.4 MB (-69.5%), served with FastAPI and Ollama at 0.843 s mean latency.',
       ],
-      github: '',
+      github: 'https://github.com/madud2003/Dynamic-Structured-JSON-Extraction',
       demo: '',
     },
     {
       id: 'bharat-compliance',
-      repo: 'Bharat-Compliance',
       category: 'RETRIEVAL SYSTEMS',
       filter: 'AI / ML',
       title: 'Bharat Compliance',
@@ -132,12 +124,11 @@ export const portfolio = {
         '12-node LangGraph workflow with language detection, temporal routing, a 4-check citation validator and a retry-then-abstain hallucination guard.',
         'Regulatory graph of AMENDS / SUPERSEDES / RESCINDS relations with 1-2 hop traversal for as-of-date checks; 7 FastAPI endpoints tested with Pytest.',
       ],
-      github: '',
+      github: 'https://github.com/madud2003/Bharat-Compliance',
       demo: '',
     },
     {
       id: 'anomaly-agent',
-      repo: 'ai-business-anomaly-agent',
       category: 'AI AGENTS',
       filter: 'Agents',
       title: 'AI Business Anomaly Agent',
@@ -153,12 +144,11 @@ export const portfolio = {
         'Added SQLite alert history, a Streamlit dashboard, SMTP email alerts and a daily scheduler.',
         'Wrote an offline unit and integration test suite and a synthetic evaluation framework, containerized with Docker and GitHub Actions CI.',
       ],
-      github: '',
+      github: 'https://github.com/madud2003/ai-business-anomaly-agent',
       demo: '',
     },
     {
       id: 'squat-analyzer',
-      repo: 'ai-squat-analyzer',
       category: 'COMPUTER VISION',
       filter: 'Computer Vision',
       title: 'AI Squat Analyzer',
@@ -173,12 +163,11 @@ export const portfolio = {
         'Implemented barbell tracking with OpenCV (HSV segmentation with CLAHE contrast normalization).',
         'Assessment engine driven by a criteria file derived from a reference document; it returns "cannot assess" when landmarks or framing are insufficient instead of guessing.',
       ],
-      github: '',
+      github: 'https://github.com/madud2003/ai-squat-analyzer',
       demo: '',
     },
     {
       id: 'edge-5g-rl',
-      repo: '', // GitHub repo name, e.g. 'edge-5g-rl'
       category: 'RESEARCH',
       filter: 'Research',
       title: 'Edge Computing for Low-Latency 5G',
@@ -198,7 +187,6 @@ export const portfolio = {
     },
     {
       id: 'elevate',
-      repo: 'ElevateAthleticism',
       category: 'FULL-STACK WEB APP',
       filter: 'Full-Stack',
       title: 'Elevate — Coaching Platform',
@@ -213,7 +201,7 @@ export const portfolio = {
         'Used populate() for relational-style lookups that join session records with coach and client data.',
         'Added debug and health-check endpoints to support troubleshooting during development.',
       ],
-      github: '',
+      github: 'https://github.com/madud2003/ElevateAthleticism',
       demo: '',
     },
   ] satisfies Project[],
