@@ -2,6 +2,8 @@
 
 export type Project = {
   id: string
+  /** Exact GitHub repo name. If empty, a repo whose name matches the project id is linked automatically. */
+  repo?: string
   category: string
   filter: string
   title: string
@@ -27,6 +29,10 @@ export const portfolio = {
   phone: '+91-7892398102',
   // Profile links shown in the contact section (empty = hidden).
   github: 'https://github.com/madud2003',
+  // Repos are fetched live from this GitHub account.
+  githubUser: 'madud2003',
+  // Repo names to leave out of the live list (case-insensitive), e.g. this portfolio itself.
+  hideRepos: ['md-portfolio', 'portfolio'],
   linkedin: 'https://www.linkedin.com/in/madivalesh',
   // Put a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf'.
   resumeUrl: '',
@@ -89,6 +95,7 @@ export const portfolio = {
   projects: [
     {
       id: 'json-extraction',
+      repo: 'Dynamic-Structured-JSON-Extraction',
       category: 'LLM FINE-TUNING',
       filter: 'AI / ML',
       title: 'Dynamic Structured JSON Extraction',
@@ -109,6 +116,7 @@ export const portfolio = {
     },
     {
       id: 'bharat-compliance',
+      repo: 'Bharat-Compliance',
       category: 'RETRIEVAL SYSTEMS',
       filter: 'AI / ML',
       title: 'Bharat Compliance',
@@ -129,6 +137,7 @@ export const portfolio = {
     },
     {
       id: 'anomaly-agent',
+      repo: 'ai-business-anomaly-agent',
       category: 'AI AGENTS',
       filter: 'Agents',
       title: 'AI Business Anomaly Agent',
@@ -149,6 +158,7 @@ export const portfolio = {
     },
     {
       id: 'squat-analyzer',
+      repo: 'ai-squat-analyzer',
       category: 'COMPUTER VISION',
       filter: 'Computer Vision',
       title: 'AI Squat Analyzer',
@@ -168,6 +178,7 @@ export const portfolio = {
     },
     {
       id: 'edge-5g-rl',
+      repo: '', // GitHub repo name, e.g. 'edge-5g-rl'
       category: 'RESEARCH',
       filter: 'Research',
       title: 'Edge Computing for Low-Latency 5G',
@@ -187,6 +198,7 @@ export const portfolio = {
     },
     {
       id: 'elevate',
+      repo: 'ElevateAthleticism',
       category: 'FULL-STACK WEB APP',
       filter: 'Full-Stack',
       title: 'Elevate — Coaching Platform',

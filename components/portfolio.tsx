@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { ArrowDownRight, ArrowUp, ArrowUpRight, Mail, Menu, Moon, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUp, ArrowUpRight, Mail, Menu, Moon, Sparkles, Star, Sun, X } from 'lucide-react'
+import type { Repo } from '@/lib/github'
 import { portfolio, type Project } from '@/lib/portfolio'
 
 const nav = [
@@ -264,12 +265,26 @@ function Skills() {
   )
 }
 
-function Projects() {
-  const filterOptions = ['All work', ...Array.from(new Set(portfolio.projects.map((p) => p.filter)))]
+const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+const monthYear = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+function Projects({ repos }: { repos: Repo[] }) {
+  // Link each curated project to its GitHub repo (by `repo` name, or a repo named like the project id).
+  const matched = new Set<string>()
+  const projects: Project[] = portfolio.projects.map((project) => {
+    const repo = repos.find(
+      (r) => (project.repo && r.name.toLowerCase() === project.repo.toLowerCase()) || normalize(r.name) === normalize(project.id),
+    )
+    if (repo) matched.add(repo.name)
+    return { ...project, github: project.github || repo?.url || '', demo: project.demo || repo?.homepage || '' }
+  })
+  const otherRepos = repos.filter((r) => !matched.has(r.name))
+
+  const filterOptions = ['All work', ...Array.from(new Set(projects.map((p) => p.filter)))]
   const [filter, setFilter] = useState('All work')
   const [selected, setSelected] = useState<Project | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const visible = filter === 'All work' ? portfolio.projects : portfolio.projects.filter((p) => p.filter === filter)
+  const visible = filter === 'All work' ? projects : projects.filter((p) => p.filter === filter)
 
   useEffect(() => {
     if (selected) dialog.current?.showModal()
@@ -329,6 +344,38 @@ function Projects() {
           </Reveal>
         ))}
       </div>
+      {otherRepos.length > 0 && (
+        <Reveal className="repos">
+          <div className="repos-head">
+            <span className="section-label mono-label">
+              <span className="dot" /> LIVE FROM GITHUB
+            </span>
+            <a className="link" href={portfolio.github} target="_blank" rel="noreferrer">
+              ALL REPOSITORIES <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="repo-grid">
+            {otherRepos.map((repo) => (
+              <a key={repo.name} className="repo" href={repo.url} target="_blank" rel="noreferrer">
+                <div className="repo-top">
+                  <h3>{repo.name}</h3>
+                  <ArrowUpRight size={18} />
+                </div>
+                <p>{repo.description || 'No description yet.'}</p>
+                <div className="repo-meta">
+                  {repo.language && <span>{repo.language}</span>}
+                  {repo.stars > 0 && (
+                    <span>
+                      <Star size={12} /> {repo.stars}
+                    </span>
+                  )}
+                  <span>Updated {monthYear(repo.pushedAt)}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </Reveal>
+      )}
       <dialog ref={dialog} className="modal" onClose={() => setSelected(null)} onClick={(e) => e.target === e.currentTarget && setSelected(null)}>
         {selected && (
           <div className="modal-body">
@@ -498,7 +545,7 @@ function Footer() {
   )
 }
 
-export function Portfolio() {
+export function Portfolio({ repos }: { repos: Repo[] }) {
   return (
     <>
       <Header />
@@ -507,7 +554,7 @@ export function Portfolio() {
         <Marquee />
         <About />
         <Skills />
-        <Projects />
+        <Projects repos={repos} />
         <Journey />
         <Contact />
       </main>
